@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Instagram data with Python or curl. You can look up a public account's profile and posts, read a post's comments, and find posts by hashtag. You need one EveryInfra API key. You do not need an Instagram account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $0.56 to $0.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Instagram API has 38 capabilities, all listed on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+This repo reads public Instagram data with Python or curl. You can look up a public account's profile and posts, read a post's comments, and find posts by hashtag. You need one EveryInfra API key. You do not need an Instagram account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $0.56 to $0.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Instagram API has 38 capabilities, all listed on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -25,7 +25,7 @@ python main.py hashtag coffee --out hashtag.csv
 - `posts` is slow, so the API first answers HTTP 202 with a `poll_url`. `main.py` polls it until the result is ready. With curl, GET `https://api.everyinfra.com` + `poll_url` to read the result. Polling is not charged.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
 - `--pages N` follows `next_page_token` for N pages. Each page counts as one call.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -63,7 +63,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_mcp>
 
 ### Price
 
@@ -76,8 +76,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 
 - Billing is per call, about $0.00056 to $0.00079 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - Each page fetched with `--pages` counts as one call.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
-- Prices for the other 34 Instagram capabilities are on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_pricing>
+- Prices for the other 34 Instagram capabilities are on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -113,7 +113,7 @@ These are the fields that the 4 capabilities returned in our test. Each meaning 
 | `bio_links_detail` | Each link in the bio section, one entry per link: url (the real address, with the redirect layer Instagram wraps around it removed), title (link title, present only on some links), type (link type given by Instagram, such as external). external_urls holds the url and title of the same links. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/instagram-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+All parameters and fields: <https://everyinfra.com/en/instagram-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -135,7 +135,7 @@ All parameters and fields: <https://everyinfra.com/en/instagram-api/profile?utm_
 | `height` | Height of the original image or video, in pixels. |
 | `video_url` | Video file URL: the complete mp4 with sound, playable directly. |
 
-All parameters and fields: <https://everyinfra.com/en/instagram-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+All parameters and fields: <https://everyinfra.com/en/instagram-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_fields_user_posts>
 
 #### `comments` (comments)
 
@@ -151,7 +151,7 @@ All parameters and fields: <https://everyinfra.com/en/instagram-api/user_posts?u
 | `post_url` | Post link. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/instagram-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+All parameters and fields: <https://everyinfra.com/en/instagram-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_fields_comments>
 
 #### `hashtag` (topic content)
 
@@ -176,7 +176,7 @@ All parameters and fields: <https://everyinfra.com/en/instagram-api/comments?utm
 | `location` | Location description passed through as is; the format varies by platform. |
 | `video_url` | Video file URL: the complete mp4 with sound, playable directly. |
 
-All parameters and fields: <https://everyinfra.com/en/instagram-api/hashtag?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+All parameters and fields: <https://everyinfra.com/en/instagram-api/hashtag?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_fields_hashtag>
 
 ### FAQ
 
@@ -186,11 +186,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_faq>
 
 **Can I connect the Instagram API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_faq>.
 
 **What legal points apply when I use Instagram data?**
 
@@ -239,7 +239,7 @@ The EveryInfra Instagram API has 38 capabilities:
 - locations in a city
 - profiles in bulk
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_faq>
 
 ### Tested
 
@@ -254,7 +254,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Instagram 公开数据：查公开账号资料和账号帖子，读帖子评论，按话题标签找帖子。只需一把 EveryInfra API Key，不用 Instagram 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $0.56 到 $0.79，失败和空结果不收费。Instagram 共 38 个能力：<https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+本仓库用 Python 或 curl 读 Instagram 公开数据：查公开账号资料和账号帖子，读帖子评论，按话题标签找帖子。只需一把 EveryInfra API Key，不用 Instagram 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $0.56 到 $0.79，失败和空结果不收费。Instagram 共 38 个能力：<https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -275,7 +275,7 @@ python main.py hashtag coffee --out hashtag.csv
 - `posts` 比较慢，接口先回 HTTP 202 和 `poll_url`，`main.py` 会自己轮询到出结果；用 curl 时再 GET 一次 `https://api.everyinfra.com` + `poll_url` 取结果，轮询不另收费。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
 - `--pages N` 按 `next_page_token` 翻页，每翻一页算一次调用。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -313,7 +313,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -326,8 +326,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 - 按调用次数计费，每次约 $0.00056 到 $0.00079；失败、空结果、参数错误和鉴权失败都不收费。
 - `--pages` 翻的每一页算一次调用。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
-- Instagram 其他 34 个能力的单价见平台页 <https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_pricing>
+- Instagram 其他 34 个能力的单价见平台页 <https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -363,7 +363,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `bio_links_detail` | 简介区的每个链接，一个链接一项：url（真实地址，已去掉 Instagram 包的那层跳转）、title（链接标题，有的才带）、type（Instagram 给的链接类型，如 external）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/instagram-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+完整参数和字段：<https://everyinfra.com/instagram-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -385,7 +385,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `height` | 原图或原视频的高，像素。 |
 | `video_url` | 视频文件链接：带声音的完整 mp4，能直接播放。 |
 
-完整参数和字段：<https://everyinfra.com/instagram-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+完整参数和字段：<https://everyinfra.com/instagram-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_fields_user_posts>
 
 #### `comments`（评论）
 
@@ -401,7 +401,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `post_url` | 帖子链接。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/instagram-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+完整参数和字段：<https://everyinfra.com/instagram-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_fields_comments>
 
 #### `hashtag`（话题内容）
 
@@ -426,7 +426,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `location` | 地理位置描述，原文透传，格式随平台而异。 |
 | `video_url` | 视频文件链接：带声音的完整 mp4，能直接播放。 |
 
-完整参数和字段：<https://everyinfra.com/instagram-api/hashtag?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+完整参数和字段：<https://everyinfra.com/instagram-api/hashtag?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_fields_hashtag>
 
 ### 常见问题
 
@@ -436,11 +436,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_faq>
 
 **能把 Instagram 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_faq>。
 
 **用 Instagram 数据要注意哪些合规问题？**
 
@@ -448,7 +448,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Instagram 的哪些数据？**
 
-Instagram 有 38 个能力：单条内容、主页或对象详情、账号画像、用户内容、内容发现、评论、Reels 短视频、话题内容、粉丝数量、粉丝列表、关注列表、账号搜索、Reels 关键词搜索、相似账号、被标记的帖子、Stories 内容、精选合集、评论回复、点赞用户列表、地点下的帖子、同一段音乐的 Reels、发现页推荐、互动率统计、按编号查账号、账号所在地与改名记录、地点资料、链接识别、帖子嵌入代码、帖子正文翻译、附近的地点、话题搜索、精选合集里的快拍、评论翻译、推荐 Reels、账号转发的帖子、国家下的城市、城市下的地点、批量查账号。每个能力的参数和返回字段见平台页 <https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api>
+Instagram 有 38 个能力：单条内容、主页或对象详情、账号画像、用户内容、内容发现、评论、Reels 短视频、话题内容、粉丝数量、粉丝列表、关注列表、账号搜索、Reels 关键词搜索、相似账号、被标记的帖子、Stories 内容、精选合集、评论回复、点赞用户列表、地点下的帖子、同一段音乐的 Reels、发现页推荐、互动率统计、按编号查账号、账号所在地与改名记录、地点资料、链接识别、帖子嵌入代码、帖子正文翻译、附近的地点、话题搜索、精选合集里的快拍、评论翻译、推荐 Reels、账号转发的帖子、国家下的城市、城市下的地点、批量查账号。每个能力的参数和返回字段见平台页 <https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_faq>
 
 ### 实测记录
 
