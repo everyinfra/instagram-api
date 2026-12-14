@@ -4,7 +4,14 @@
 
 ## English
 
-This repo reads public Instagram data with Python or curl. You can look up a public account's profile and posts, read a post's comments, and find posts by hashtag. You need one EveryInfra API key. You do not need an Instagram account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 4 capabilities cost $0.56 to $0.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Instagram API has 38 capabilities, all listed on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_intro>
+This repo reads public Instagram data with Python or curl. You can look up a public account's profile and posts, read a post's comments, and find posts by hashtag. You need one EveryInfra API key and no platform account or cookie. These 4 capabilities cost $0.56 to $0.79 per 1,000 calls, and failed calls are not charged. All 39 capabilities: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_intro>
+
+Also in this repo:
+
+| Platform | What the example reads | Per 1,000 calls | All endpoints |
+|---|---|---|---|
+| [Facebook](facebook/) | Read a public page's profile and posts, and read a single post and its comments | $0.56 to $2.78 | [20](https://everyinfra.com/en/facebook-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=facebook_en_table) |
+| [Threads](threads/) | Search posts by keyword, read a single post and its replies, and look up an account's profile and posts | $0.56 to $0.78 | [25](https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=threads_en_table) |
 
 ### Quick start
 
@@ -74,10 +81,57 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `comments` | $0.79 |
 | `hashtag` | $0.56 |
 
-- Billing is per call, about $0.00056 to $0.00079 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
+- Billing is per call, about $0.00056 to $0.00079 each. Failed calls, parameter errors and authentication failures are not charged, and neither are empty results.
 - Each page fetched with `--pages` counts as one call.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_pricing>
 - Prices for the other 34 Instagram capabilities are on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_pricing>
+
+### All endpoints and prices
+
+39 endpoints are live, with prices as of 2026-12-14. To call one that the example does not use, keep the same URL and change `action`.
+
+| Endpoint | `action` | Per 1,000 calls |
+|---|---|---|
+| Post details | `post` | $0.56 |
+| Details | `profile` | $0.56 |
+| Account insights | `persona` | $0.56 |
+| Posts by user | `user_posts` | $0.56 |
+| Content discovery | `discover` | $0.56 |
+| Comments | `comments` | $0.79 |
+| Reels | `reels` | $1.19 |
+| Hashtag | `hashtag` | $0.56 |
+| Followers | `followers` | $0.56 |
+| Follower list | `followers_list` | $0.56 |
+| Following list | `following_list` | $0.56 |
+| Account search | `user_search` | $4.81 |
+| Reels search | `reels_search` | $7.19 |
+| Similar accounts | `similar_profiles` | $8.81 |
+| Tagged posts | `tagged_posts` | $7.44 |
+| Stories | `stories` | $1.50 |
+| Story highlights | `highlights` | $1.60 |
+| Comment replies | `comment_replies` | $0.88 |
+| Post likers | `likers` | $1.32 |
+| Posts at a location | `location_posts` | $0.56 |
+| Reels using a music track | `audio_posts` | $0.56 |
+| Explore | `explore` | $0.56 |
+| Engagement statistics | `engagement` | $0.56 |
+| Profile by numeric ID | `profile_by_id` | $0.56 |
+| About this account | `user_about` | $0.56 |
+| Location details | `location_info` | $0.56 |
+| Link recognition | `resolve_links` | $0.56 |
+| Post embed code | `oembed` | $0.56 |
+| Post caption translation | `post_translation` | $6.39 |
+| Nearby locations | `location_nearby` | $0.56 |
+| Coordinate locations | `coordinate_locations` | $1.88 |
+| Hashtag search | `hashtag_search` | $0.56 |
+| Stories in a highlight | `highlight_stories` | $0.56 |
+| Comment translations | `comment_translations` | $6.39 |
+| Recommended Reels | `recommended_reels` | $1.18 |
+| User reposts | `user_reposts` | $0.56 |
+| Cities in a country | `location_cities` | $0.56 |
+| Locations in a city | `city_locations` | $0.56 |
+| Profiles in bulk | `profiles_batch` | $0.56 |
+
+Parameters and fields for each endpoint: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_all>
 
 ### Fields
 
@@ -186,7 +240,7 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_faq>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. Trial credit can be claimed in the console. Prices: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_faq>
 
 **Can I connect the Instagram API to Claude or Cursor?**
 
@@ -195,51 +249,6 @@ Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorizat
 **What legal points apply when I use Instagram data?**
 
 The EveryInfra Terms of Service require you to make sure your use of the data follows applicable law and the terms of the relevant platform. Do not use the data for anything illegal or anything that violates privacy or intellectual property rights. Do not use bulk scraping for harassment, fraud, or other abuse. When you use personal information such as nicknames and avatars, keep only the fields your business needs.
-
-**Which Instagram data can I get?**
-
-The EveryInfra Instagram API has 38 capabilities:
-
-- post details
-- profile or object details
-- account insights
-- user content
-- content discovery
-- comments
-- reels
-- topic content
-- followers
-- follower list
-- following list
-- account search
-- reels search
-- similar accounts
-- tagged posts
-- stories
-- story highlights
-- comment replies
-- post likers
-- posts at a location
-- reels using a music track
-- explore
-- engagement statistics
-- Profile by numeric ID
-- about this account
-- location details
-- link recognition
-- post embed code
-- post caption translation
-- nearby locations
-- hashtag search
-- stories in a highlight
-- comment translations
-- Recommended Reels
-- user reposts
-- cities in a country
-- locations in a city
-- profiles in bulk
-
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_faq>
 
 ### Tested
 
@@ -254,7 +263,14 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Instagram 公开数据：查公开账号资料和账号帖子，读帖子评论，按话题标签找帖子。只需一把 EveryInfra API Key，不用 Instagram 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 4 个能力每千次 $0.56 到 $0.79，失败和空结果不收费。Instagram 共 38 个能力：<https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_intro>
+本仓库用 Python 或 curl 读 Instagram 公开数据：查公开账号资料和账号帖子，读帖子评论，按话题标签找帖子。只需一把 EveryInfra API Key，不用平台账号和 Cookie。这 4 个接口每千次 $0.56 到 $0.79，失败不收费。全部 39 个接口：<https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_intro>
+
+这个仓里还有：
+
+| 平台 | 示例里有什么 | 每千次 | 全部接口 |
+|---|---|---|---|
+| [Facebook](facebook/) | 读公开主页资料和主页帖子，读单条帖子和帖子评论 | $0.56 到 $2.78 | [20](https://everyinfra.com/facebook-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=facebook_zh_table) |
+| [Threads](threads/) | 按关键词搜帖子，读单条帖子和回复，查账号资料和他发布的帖子 | $0.56 到 $0.78 | [25](https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=threads_zh_table) |
 
 ### 快速开始
 
@@ -324,10 +340,56 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 评论 | `comments` | $0.79 |
 | 话题内容 | `hashtag` | $0.56 |
 
-- 按调用次数计费，每次约 $0.00056 到 $0.00079；失败、空结果、参数错误和鉴权失败都不收费。
+- 按调用次数计费，每次约 $0.00056 到 $0.00079。失败、参数错误和鉴权失败不收费，空结果也不收费。
 - `--pages` 翻的每一页算一次调用。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_pricing>
-- Instagram 其他 34 个能力的单价见平台页 <https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_pricing>
+
+### 全部接口和价格
+
+这个平台线上共 39 个接口，2026-12-14 的价格。上面示例没用到的，用同一个地址换 `action` 就能调。
+
+| 接口 | `action` | 每千次 |
+|---|---|---|
+| 单条内容 | `post` | $0.56 |
+| 主页或对象详情 | `profile` | $0.56 |
+| 账号画像 | `persona` | $0.56 |
+| 用户内容 | `user_posts` | $0.56 |
+| 内容发现 | `discover` | $0.56 |
+| 评论 | `comments` | $0.79 |
+| Reels 短视频 | `reels` | $1.19 |
+| 话题内容 | `hashtag` | $0.56 |
+| 粉丝数量 | `followers` | $0.56 |
+| 粉丝列表 | `followers_list` | $0.56 |
+| 关注列表 | `following_list` | $0.56 |
+| 账号搜索 | `user_search` | $4.81 |
+| Reels 关键词搜索 | `reels_search` | $7.19 |
+| 相似账号 | `similar_profiles` | $8.81 |
+| 被标记的帖子 | `tagged_posts` | $7.44 |
+| Stories 内容 | `stories` | $1.50 |
+| 精选合集 | `highlights` | $1.60 |
+| 评论回复 | `comment_replies` | $0.88 |
+| 点赞用户列表 | `likers` | $1.32 |
+| 地点下的帖子 | `location_posts` | $0.56 |
+| 同一段音乐的 Reels | `audio_posts` | $0.56 |
+| 发现页推荐 | `explore` | $0.56 |
+| 互动率统计 | `engagement` | $0.56 |
+| 按编号查账号 | `profile_by_id` | $0.56 |
+| 账号所在地与改名记录 | `user_about` | $0.56 |
+| 地点资料 | `location_info` | $0.56 |
+| 链接识别 | `resolve_links` | $0.56 |
+| 帖子嵌入代码 | `oembed` | $0.56 |
+| 帖子正文翻译 | `post_translation` | $6.39 |
+| 附近的地点 | `location_nearby` | $0.56 |
+| 按坐标找地点 | `coordinate_locations` | $1.88 |
+| 话题搜索 | `hashtag_search` | $0.56 |
+| 精选合集里的快拍 | `highlight_stories` | $0.56 |
+| 评论翻译 | `comment_translations` | $6.39 |
+| 推荐 Reels | `recommended_reels` | $1.18 |
+| 账号转发的帖子 | `user_reposts` | $0.56 |
+| 国家下的城市 | `location_cities` | $0.56 |
+| 城市下的地点 | `city_locations` | $0.56 |
+| 批量查账号 | `profiles_batch` | $0.56 |
+
+每个接口的参数和返回字段：<https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_all>
 
 ### 返回字段
 
@@ -436,7 +498,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_faq>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。试用额度要在控制台领取。价格见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_faq>
 
 **能把 Instagram 接口接进 Claude、Cursor 吗？**
 
@@ -445,10 +507,6 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 **用 Instagram 数据要注意哪些合规问题？**
 
 EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相关平台条款，禁止用于违法、侵犯隐私或知识产权，或批量抓取用于骚扰、欺诈等恶意用途。用到昵称、头像等个人信息时，只留业务用得上的字段。
-
-**可以拿到 Instagram 的哪些数据？**
-
-Instagram 有 38 个能力：单条内容、主页或对象详情、账号画像、用户内容、内容发现、评论、Reels 短视频、话题内容、粉丝数量、粉丝列表、关注列表、账号搜索、Reels 关键词搜索、相似账号、被标记的帖子、Stories 内容、精选合集、评论回复、点赞用户列表、地点下的帖子、同一段音乐的 Reels、发现页推荐、互动率统计、按编号查账号、账号所在地与改名记录、地点资料、链接识别、帖子嵌入代码、帖子正文翻译、附近的地点、话题搜索、精选合集里的快拍、评论翻译、推荐 Reels、账号转发的帖子、国家下的城市、城市下的地点、批量查账号。每个能力的参数和返回字段见平台页 <https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_faq>
 
 ### 实测记录
 
