@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Instagram data with Python or curl. You can look up a public account's profile and posts, read a post's comments, and find posts by hashtag. You need one EveryInfra API key and no platform account or cookie. These 4 capabilities cost $0.56 to $0.79 per 1,000 calls, and failed calls are not charged. All 39 capabilities: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_intro>
+This repo reads public Instagram data with Python or curl. You can look up a public account's profile and posts, read a post's comments, and find posts by hashtag. You need one EveryInfra API key and no platform account or cookie. These 4 capabilities cost $0.56 to $0.79 per 1,000 calls, billed pay-as-you-go in USD with per-key spend caps and RPM limits. All 39 capabilities: <https://everyinfra.com/en/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=en_intro>
 
 Also in this repo:
 
@@ -263,7 +263,7 @@ Before release, we ran the 4 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Instagram 公开数据：查公开账号资料和账号帖子，读帖子评论，按话题标签找帖子。只需一把 EveryInfra API Key，不用平台账号和 Cookie。这 4 个接口每千次 $0.56 到 $0.79，失败不收费。全部 39 个接口：<https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_intro>
+本仓库用 Python 或 curl 读 Instagram 公开数据：查公开账号资料和账号帖子，读帖子评论，按话题标签找帖子。只需一把 EveryInfra API Key，不用平台账号和 Cookie。这 4 个接口每千次 $0.56 到 $0.79，按调用次数美元计费，支持单 Key 消费上限与速率限制。全部 39 个接口：<https://everyinfra.com/instagram-api?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_intro>
 
 这个仓里还有：
 
@@ -340,7 +340,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 评论 | `comments` | $0.79 |
 | 话题内容 | `hashtag` | $0.56 |
 
-- 按调用次数计费，每次约 $0.00056 到 $0.00079。失败、参数错误和鉴权失败不收费，空结果也不收费。
+- 按调用次数计费，每次约 $0.00056 到 $0.00079，无月费，可在控制台设置单 Key 消费上限与 RPM 速率限制。
 - `--pages` 翻的每一页算一次调用。
 
 ### 全部接口和价格
@@ -498,7 +498,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。试用额度要在控制台领取。价格见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_faq>
+按调用次数计费，每千次 $0.56 起，无月费，支持单 Key 消费上限与速率限制；`urls` 传多个链接时每个算一次。试用额度要在控制台领取。价格见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=instagram-api&utm_content=zh_faq>
 
 **能把 Instagram 接口接进 Claude、Cursor 吗？**
 
@@ -530,6 +530,17 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
   "reels_count": 1
 }
 ```
+
+<!-- ecosystem-shelf -->
+## Official EveryInfra Ecosystem (138 Platforms · 1,142 Structured APIs)
+
+- **Cloud CLI** (no local Chrome/cookies): [`everyinfra/everyinfra-cli`](https://github.com/everyinfra/everyinfra-cli) (`npx @everyinfra/cli` · `uvx --from everyinfra-cli everyinfra`)
+- **Dify Marketplace Official Plugin**: [EveryInfra on Dify Marketplace](https://marketplace.dify.ai/plugins/everyinfra/everyinfra)
+- **n8n Verified Community Node**: [`n8n-nodes-everyinfra@0.2.3`](https://github.com/everyinfra/n8n-nodes-everyinfra)
+- **Official Chrome Extension**: [EveryInfra on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk)
+- **MCP Server & SDKs** (Node · Python · Go · Ruby · LangChain · CrewAI · LlamaIndex · Haystack · PydanticAI · OpenAI Agents · Vercel AI): [`everyinfra/everyinfra-agent-plugins`](https://github.com/everyinfra/everyinfra-agent-plugins)
+- **Full API Docs & Console**: [everyinfra.com/en/docs](https://everyinfra.com/en/docs?ref=d1-repo-ig-b1)
+<!-- /ecosystem-shelf -->
 
 ## Updates
 
